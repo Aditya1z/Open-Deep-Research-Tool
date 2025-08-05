@@ -151,30 +151,3 @@ The `src/legacy/` directory contains two alternative research implementations:
 
 See `src/legacy/legacy.md` for detailed documentation of these approaches.
 
-## Contributing
-
-This project uses standard Python development practices:
-
-1. Fork the repository
-2. Create a feature branch
-3. Implement changes with appropriate tests
-4. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-## Support
-
-For technical support and documentation:
-- Review the examples/ directory for usage patterns
-- Check the tests/ directory for evaluation frameworks
-- Consult the legacy implementations for alternative approaches
-
-## Security Considerations
-
-When deploying with Ollama:
-- Models run entirely on your infrastructure
-- No data transmission to external services (except search APIs)
-- Suitable for processing sensitive or proprietary information
-- Consider network isolation for maximum security
