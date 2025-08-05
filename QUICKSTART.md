@@ -2,7 +2,7 @@
 
 Get Open Deep Research with Ollama integration running in under 10 minutes!
 
-## 🚀 One-Command Setup (Windows)
+## One-Command Setup (Windows)
 
 ```bash
 git clone https://gitlab.com/aditya.raj6/open-deep-research-tool-ollama.git
@@ -10,7 +10,7 @@ cd open-deep-research-tool-ollama
 setup.bat
 ```
 
-## 🐧 One-Command Setup (Linux/macOS)
+## One-Command Setup (Linux/macOS)
 
 ```bash
 git clone https://gitlab.com/aditya.raj6/open-deep-research-tool-ollama.git
@@ -18,7 +18,7 @@ cd open-deep-research-tool-ollama
 chmod +x setup.sh && ./setup.sh
 ```
 
-## 🤖 Ollama Installation
+## Ollama Installation
 
 1. **Install Ollama**
    ```bash
@@ -44,7 +44,7 @@ chmod +x setup.sh && ./setup.sh
    ollama pull llama3.1:8b
    ```
 
-## 🔑 Get Search API Key
+## Get Search API Key
 
 1. **Sign up for Tavily** (recommended): https://tavily.com
 2. **Get your API key** from the dashboard
@@ -53,7 +53,7 @@ chmod +x setup.sh && ./setup.sh
    TAVILY_API_KEY=your_actual_api_key_here
    ```
 
-## ▶️ Launch the Application
+## Launch the Application
 
 ```bash
 # Activate virtual environment (if not already active)
@@ -67,18 +67,18 @@ source .venv/bin/activate
 uvx --refresh --from "langgraph-cli[inmem]" --with-editable . --python 3.11 langgraph dev --allow-blocking
 ```
 
-## 🌐 Access Your Research Agent
+## Access Your Research Agent
 
 Open your browser and navigate to:
 - **Studio UI**: https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
 - **API**: http://127.0.0.1:2024
 - **Docs**: http://127.0.0.1:2024/docs
 
-## 📝 First Research Query
+## First Research Query
 
 Try asking: *"What are the latest developments in quantum computing for 2024?"*
 
-## 🔧 Configuration Options
+## Configuration Options
 
 Edit `.env` file to customize:
 
@@ -94,7 +94,7 @@ MAX_CONCURRENT_RESEARCH_UNITS=2  # Lower for slower machines
 MAX_CONCURRENT_RESEARCH_UNITS=5  # Higher for powerful machines
 ```
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 **Ollama not connecting?**
 ```bash
@@ -124,21 +124,21 @@ pip install --upgrade pip
 python3.11 -m pip install -e .
 ```
 
-## 🎯 What's Next?
+## What's Next?
 
 - **Explore Examples**: Check the `examples/` folder for research templates
 - **Customize Prompts**: Edit `src/open_deep_research/prompts.py`
 - **Add More Models**: Configure additional Ollama models in `.env`
 - **Scale Up**: Deploy to cloud with LangGraph Platform
 
-## 🔒 Privacy Benefits
+## Privacy Benefits
 
-✅ **All AI processing happens locally**  
-✅ **No data sent to OpenAI/Anthropic**  
-✅ **Only search queries go to Tavily**  
-✅ **Perfect for sensitive research**  
+- **All AI processing happens locally**  
+- **No data sent to OpenAI/Anthropic**  
+- **Only search queries go to Tavily**  
+- **Perfect for sensitive research**  
 
-## 📚 Need Help?
+## Need Help?
 
 - **Documentation**: See `README.md` for detailed setup
 - **Examples**: Browse `examples/` directory
@@ -147,4 +147,4 @@ python3.11 -m pip install -e .
 
 ---
 
-**Total setup time: ~5-10 minutes** ⚡
+**Total setup time: ~5-10 minutes**
