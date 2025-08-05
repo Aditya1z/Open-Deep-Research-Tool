@@ -39,6 +39,7 @@ from open_deep_research.utils import (
     get_api_key_for_model,
     get_notes_from_tool_calls
 )
+from open_deep_research.ollama_utils import get_structured_output_model
 
 # Initialize a configurable model that we will use throughout the agent
 configurable_model = init_chat_model(
@@ -56,7 +57,11 @@ async def clarify_with_user(state: AgentState, config: RunnableConfig) -> Comman
         "api_key": get_api_key_for_model(configurable.research_model, config),
         "tags": ["langsmith:nostream"]
     }
-    model = configurable_model.with_structured_output(ClarifyWithUser).with_retry(stop_after_attempt=configurable.max_structured_output_retries).with_config(model_config)
+    
+    base_model = configurable_model.with_config(model_config)
+    structured_model = get_structured_output_model(base_model, ClarifyWithUser, configurable.research_model)
+    model = structured_model.with_retry(stop_after_attempt=configurable.max_structured_output_retries)
+    
     response = await model.ainvoke([HumanMessage(content=clarify_with_user_instructions.format(messages=get_buffer_string(messages), date=get_today_str()))])
     if response.need_clarification:
         return Command(goto=END, update={"messages": [AIMessage(content=response.question)]})
@@ -72,7 +77,11 @@ async def write_research_brief(state: AgentState, config: RunnableConfig)-> Comm
         "api_key": get_api_key_for_model(configurable.research_model, config),
         "tags": ["langsmith:nostream"]
     }
-    research_model = configurable_model.with_structured_output(ResearchQuestion).with_retry(stop_after_attempt=configurable.max_structured_output_retries).with_config(research_model_config)
+    
+    base_model = configurable_model.with_config(research_model_config)
+    structured_model = get_structured_output_model(base_model, ResearchQuestion, configurable.research_model)
+    research_model = structured_model.with_retry(stop_after_attempt=configurable.max_structured_output_retries)
+    
     response = await research_model.ainvoke([HumanMessage(content=transform_messages_into_research_topic_prompt.format(
         messages=get_buffer_string(state.get("messages", [])),
         date=get_today_str()

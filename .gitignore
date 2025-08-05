@@ -26,9 +26,21 @@ wheels/
 
 # Virtual environments
 venv/
+.venv/
 env/
 ENV/
 .env
+
+# LangGraph
+.langgraph_api/
+open_deep_research.egg-info/
+
+# Temporary files
+test_*.py
+example_*.py
+*.md.backup
+OLLAMA_SETUP.md
+.env.ollama
 
 # IDE specific files
 .idea/
