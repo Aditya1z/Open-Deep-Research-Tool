@@ -439,44 +439,6 @@ uvx --refresh --from "langgraph-cli[inmem]" --with-editable . --python 3.11 lang
 - Configuration experimentation
 - Local model integration
 
-### Docker Deployment
-
-Containerized deployment for consistent environments:
-
-```dockerfile
-# Example Dockerfile configuration
-FROM python:3.11-slim
-
-WORKDIR /app
-COPY . .
-RUN pip install -e .
-
-EXPOSE 2024
-CMD ["langgraph", "dev", "--host", "0.0.0.0", "--port", "2024"]
-```
-
-```bash
-# Docker deployment commands
-docker build -t open-deep-research .
-docker run -p 2024:2024 --env-file .env open-deep-research
-```
-
-### Production Deployment with LangGraph Platform
-
-Enterprise-grade deployment with scaling and monitoring:
-
-```bash
-# Deploy to LangGraph Platform
-langgraph deploy --config langgraph.json
-```
-
-**Features:**
-- Automatic scaling
-- Performance monitoring
-- Error tracking and logging
-- Load balancing
-- High availability
-
 ### Private Cloud Deployment
 
 Complete privacy-focused deployment using local models:
@@ -500,36 +462,6 @@ DEPLOYMENT_MODE=private
 - Encrypted communications
 - Access control and authentication
 - Audit logging capabilities
-
-### Kubernetes Deployment
-
-Scalable orchestration for enterprise environments:
-
-```yaml
-# Example Kubernetes deployment
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: open-deep-research
-spec:
-  replicas: 3
-  selector:
-    matchLabels:
-      app: open-deep-research
-  template:
-    metadata:
-      labels:
-        app: open-deep-research
-    spec:
-      containers:
-      - name: research-agent
-        image: open-deep-research:latest
-        ports:
-        - containerPort: 2024
-        envFrom:
-        - configMapRef:
-            name: research-config
-```
 
 ## Project Structure
 
